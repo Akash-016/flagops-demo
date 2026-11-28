@@ -1,5 +1,7 @@
 # FlagOps demo
 
+> **Solo demo.** One person maintains this repository, so nobody else approves anything here: pull requests merge without a second review, and Production is released with GitHub's admin bypass, which GitHub records as "skipped", not "approved". A team setup differs in three settings, listed under [One maintainer](#one-maintainer).
+
 Demo repository for [FlagOps](https://github.com/Akash-016/flagops). The Flagsmith flags for
 each environment live in `flags/`. To change a flag, edit its YAML file and open a pull request:
 
@@ -22,6 +24,12 @@ This repository has one maintainer, so it can't show a second person's review, a
 
 - The `production` environment has Prevent self-review on, and the maintainer is its only reviewer, so they can't approve their own deployment. GitHub's "Allow administrators to bypass" is left on, and the maintainer releases Production as admin. GitHub records that as skipped, not approved ([example](https://github.com/Akash-016/flagops-demo/actions/runs/46086054326)).
 - The ruleset on `main` requires the `validate` check and code owner review (the maintainer is the code owner), and requires no other approvals. The maintainer, as admin, can bypass the whole ruleset, including direct and force pushes.
+
+With a team, `flagops setup-github --reviewer <teammate>` sets the three things this demo can't show:
+
+- Required reviewers on `production` with "Allow administrators to bypass" off, so a second person must approve every Production change.
+- One approval and code owner review on `main`, so a second person must approve every pull request.
+- A teammate in `CODEOWNERS` (`flagops init --reviewer <teammate>`), so changes to `.github/` need their review.
 
 So here the production step guards against mistakes, not against the owner. A team should turn admin bypass off and require approvals, as the [security model](https://github.com/Akash-016/flagops#security-model) explains; then Production really waits for a second person.
 
