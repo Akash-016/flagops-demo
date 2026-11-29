@@ -22,7 +22,7 @@ flags:
     segments: []
   max_cart_items:
     enabled: true
-    value: 10
+    value: 20
     segments: []
   new_checkout_banner:
     enabled: true
