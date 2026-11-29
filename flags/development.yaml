@@ -36,3 +36,10 @@ flags:
     enabled: true
     value: null
     segments: []
+  seat_map_theme:
+    enabled: true
+    value: classic
+    variants:
+      dark: 50
+      high_contrast: 25
+    segments: []
